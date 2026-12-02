@@ -3,6 +3,9 @@
 import { useState, useEffect } from 'react';
 import { X, Check, Copy, Download, MessageSquare } from 'lucide-react';
 
+const MACOS_DMG_URL =
+  'https://ddpfkfwtwnldpodskvzl.supabase.co/storage/v1/object/public/releases/GAUNG_0.2.0_aarch64.dmg';
+
 interface EarlyAccessModalProps {
   isOpen: boolean;
   activeTab: 'early-access' | 'whatsapp';
@@ -127,22 +130,31 @@ export default function EarlyAccessModal({
                   </span>
                 </div>
                 <p className="text-xs text-text-secondary leading-relaxed">
-                  Tautan unduhan <span className="font-mono text-text-primary">gaung-studio-0.1.0-arm64.dmg</span> untuk{' '}
-                  <span className="text-text-primary">{chip}</span> disiapkan untuk{' '}
+                  Tautan unduhan <span className="font-mono text-text-primary">GAUNG_0.2.0_aarch64.dmg</span> untuk{' '}
+                  <span className="text-text-primary">{chip}</span> siap diunduh untuk{' '}
                   <span className="font-mono text-text-primary">{email}</span>.
                 </p>
                 <div className="bg-elevated border border-border rounded-xs p-2.5 font-mono text-[11px] text-text-secondary flex items-center justify-between gap-2">
-                  <span>SHA256: 8f4c...e91a (Apple Silicon)</span>
-                  <span className="text-success">Mock Mode Ready</span>
+                  <span>macOS Apple Silicon (aarch64)</span>
+                  <span className="text-success">v0.2.0 Ready</span>
                 </div>
-                <div className="flex justify-end pt-1">
+                <div className="flex items-center justify-end gap-2 pt-1">
+                  <a
+                    href={MACOS_DMG_URL}
+                    download="GAUNG_0.2.0_aarch64.dmg"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-primary text-on-primary rounded-sm hover:opacity-90"
+                  >
+                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                    Unduh .dmg
+                  </a>
                   <button
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
                       onClose();
                     }}
-                    className="px-4 py-2 text-xs font-semibold bg-primary text-on-primary rounded-sm hover:opacity-90"
+                    className="px-4 py-2 text-xs font-medium bg-elevated border border-border text-text-primary rounded-sm hover:bg-hover"
                   >
                     Selesai
                   </button>
@@ -212,10 +224,16 @@ export default function EarlyAccessModal({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 pt-2 border-t border-border">
-                  <span className="font-mono text-[11px] text-text-secondary">
-                    macOS 14+ · ARM64
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border">
+                  <a
+                    href={MACOS_DMG_URL}
+                    download="GAUNG_0.2.0_aarch64.dmg"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono text-[11px] text-primary hover:underline"
+                  >
+                    <Download className="w-3 h-3" aria-hidden="true" />
+                    Unduh langsung v0.2.0 (ARM64)
+                  </a>
                   <button
                     type="submit"
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-primary text-on-primary border border-primary rounded-sm hover:opacity-90 transition-opacity"

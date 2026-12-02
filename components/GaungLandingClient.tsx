@@ -10,6 +10,9 @@ import ModelStrip from './ModelStrip';
 import FaqAccordion from './FaqAccordion';
 import EarlyAccessModal from './EarlyAccessModal';
 
+const MACOS_DMG_URL =
+  'https://ddpfkfwtwnldpodskvzl.supabase.co/storage/v1/object/public/releases/GAUNG_0.2.0_aarch64.dmg';
+
 const WORKFLOW_STEPS = [
   {
     num: '01',
@@ -119,14 +122,15 @@ export default function GaungLandingClient() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => openModal('early-access')}
+                <a
+                  href={MACOS_DMG_URL}
+                  download="GAUNG_0.2.0_aarch64.dmg"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-on-primary border border-primary rounded-sm text-xs font-semibold hover:opacity-90 transition-opacity duration-150 whitespace-nowrap shrink-0 min-h-[40px]"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span>Unduh untuk macOS</span>
-                </button>
+                </a>
 
                 <a
                   href="#alur"
@@ -389,13 +393,15 @@ export default function GaungLandingClient() {
               Mulai dari satu ide.
             </h2>
             <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => openModal('early-access')}
+              <a
+                href={MACOS_DMG_URL}
+                download="GAUNG_0.2.0_aarch64.dmg"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-on-primary border border-primary rounded-sm text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
               >
-                Unduh untuk macOS
-              </button>
+                <Download className="w-4 h-4" aria-hidden="true" />
+                <span>Unduh untuk macOS</span>
+              </a>
               <button
                 type="button"
                 onClick={() => openModal('whatsapp')}
