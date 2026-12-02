@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-canvas: #0D0E11;
+  --color-panel: #14161B;
+  --color-elevated: #1C1F26;
+  --color-hover: #252932;
+  --color-border: #262A34;
+  --color-focus: #7C66DC;
+  --color-primary: #7C66DC;
+  --color-on-primary: #050507;
+  --color-primary-container: #320E90;
+  --color-on-primary-container: #E6DEFF;
+  --color-success: #2EB67D;
+  --color-on-success: #0D0E11;
+  --color-warning: #E5A93B;
+  --color-on-warning: #0D0E11;
+  --color-error: #E5484D;
+  --color-on-error: #181818;
+  --color-text-primary: #F3F4F6;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #848D9A;
+
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0D0E11;
+    color: #F3F4F6;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0D0E11;
+    color: #F3F4F6;
+    font-family: var(--font-body);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7C66DC;
+    outline-offset: 2px;
+  }
+}
+
+.studio-grid-bg {
+  background-color: #0D0E11;
+  background-image:
+    linear-gradient(to right, #14161B 1px, transparent 1px),
+    linear-gradient(to bottom, #14161B 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

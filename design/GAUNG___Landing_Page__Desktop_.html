@@ -1,0 +1,662 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAUNG — Dari ide ke film, dalam satu jendela.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="408d136bd8a23fc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#0D0E11',
+        'panel': '#14161B',
+        'elevated': '#1C1F26',
+        'hover': '#252932',
+        'border': '#262A34',
+        'focus': '#7C66DC',
+        'primary': '#7C66DC',
+        'on-primary': '#0A0A0A',
+        'primary-container': '#320E90',
+        'on-primary-container': '#E6DEFF',
+        'success': '#2EB67D',
+        'on-success': '#0D0E11',
+        'warning': '#E5A93B',
+        'on-warning': '#0D0E11',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'text-primary': '#F3F4F6',
+        'text-secondary': '#9CA3AF',
+        'text-muted': '#6B7280',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'panel-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .studio-grid-bg {
+      background-color: #0D0E11;
+      background-image:
+        linear-gradient(to right, #14161B 1px, transparent 1px),
+        linear-gradient(to bottom, #14161B 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased selection:bg-primary/30 selection:text-text-primary">
+
+  <div class="min-h-screen bg-canvas text-text-primary flex flex-col">
+
+    <!-- 1. TOP NAV (Fixed 64px) -->
+    <header class="sticky top-0 z-40 h-[64px] bg-panel border-b border-border px-xl flex items-center justify-between gap-lg">
+      <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-lg">
+        <!-- Wordmark -->
+        <a href="#top" class="flex items-center gap-sm">
+          <span class="w-3.5 h-3.5 bg-primary rounded-xs inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary tracking-wider">GAUNG</span>
+        </a>
+
+        <!-- Center Nav Links -->
+        <nav aria-label="Navigasi utama" class="flex items-center gap-xl">
+          <a href="#fitur" class="font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change">Fitur</a>
+          <a href="#alur" class="font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change">Alur</a>
+          <a href="#model" class="font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change">Model</a>
+          <a href="#privasi" class="font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change">Privasi</a>
+          <a href="#faq" class="font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change">FAQ</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-md">
+          <button type="button" class="px-sm py-xs text-text-secondary hover:text-text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Masuk</span>
+          </button>
+          <a href="#akses-awal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-xs px-md py-xs bg-primary text-on-primary border border-primary rounded-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Minta Akses Awal</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. HERO (Two columns, 1440 wide, faint 1px grid) -->
+    <section id="top" class="studio-grid-bg border-b border-border py-xl px-xl">
+      <div class="max-w-[1440px] mx-auto py-xl grid grid-cols-[480px_1fr] gap-xl items-center">
+
+        <!-- Left Column -->
+        <div class="flex flex-col gap-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">v0.1 · macOS · local-first</span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-text-primary text-balance">
+            Dari ide ke film, dalam satu jendela.
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary leading-relaxed max-w-prose">
+            GAUNG menyatukan naskah, aset karakter, render video AI, dan timeline di Mac kamu. Mulai dari mock mode gratis — tanpa biaya API.
+          </p>
+
+          <div class="flex items-center gap-sm pt-sm">
+            <a href="#akses-awal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-xs px-md py-xs bg-primary text-on-primary border border-primary rounded-sm hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Unduh untuk macOS</span>
+            </a>
+
+            <a href="#alur" class="inline-flex items-center gap-xs px-md py-sm bg-elevated border border-border rounded-sm text-text-primary hover:bg-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Lihat alur 2 menit</span>
+            </a>
+          </div>
+
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary pt-xs">
+            Apple Silicon · FFmpeg hardware · proyek tetap di disk
+          </span>
+        </div>
+
+        <!-- Right Column: 4-Zone App Window Mockup -->
+        <div class="bg-panel border border-border rounded-md overflow-hidden">
+          <!-- Minimal Window Chrome -->
+          <div class="h-[36px] bg-canvas border-b border-border px-md flex items-center justify-between">
+            <div class="flex items-center gap-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-elevated border border-border" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-elevated border border-border" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-elevated border border-border" aria-hidden="true"></span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">GAUNG — Noir Jakarta Ep.1</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">Mock ($0)</span>
+          </div>
+
+          <!-- 4-Zone Studio Interior -->
+          <div class="grid grid-cols-[200px_1fr_210px] min-h-[340px]">
+            <!-- Zone 1: Left Chat & Assets -->
+            <div class="bg-panel border-r border-border p-sm flex flex-col gap-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">ASSET VAULT</span>
+              <div class="bg-elevated border border-border rounded-sm p-xs flex items-center gap-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMIDLvK8yYImPj5Zy7VS7KmXzHaELFTuxCzEz9M7bWtOj-Mj2EgFq2u7z7t6M4sM_xKm7PLPwMxdpXURfd7_kRPfP_FJLujdTbYrqLLxFRpPYSLtRJyvyrbfJGac4MsnPITjjNT3LCBu4zLGdG13Fd-htXSDyZFdi4jzxzs2SD1LEY049NoYSKoneuVyH_POnMnMkBQwhNSJLN4Y-MkstUi5YrxnLlvDIiviPxyfEcAfLHQQ9lQv3z" alt="@Jaka" class="w-8 h-8 rounded-xs object-cover border border-border shrink-0" data-stitch-original-src="152aea7e06ae3b18===../../images/jaka_portrait.jpg">
+                <div class="min-w-0 flex flex-col">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">@Jaka</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Jaka Pratama</span>
+                </div>
+              </div>
+              <div class="bg-elevated border border-border rounded-sm p-xs flex flex-col gap-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKEUbZxKNj7tYRa3Jk6IPD_AWAbw3XdiZ6BfjkUh5KTMGmi_zLNpY8XbZP-aTLEA4GaOs152IAUZLZPg7jZ-y-8Bw2-KokhrK_2nOhb7dZky110i1n7V6Pk3ph4-mSAulpVDo1cDhtsWuEMQbXnp1Vw5eWWKe_zzj772-w1Xcf7g0a2_r1J3UqvFJkqsdiM_BTLa288mV2cHC08gb9yXVFm8qXADjtL_tiGXCXM7yJ6e3wGzjB93SLcw" alt="@WarungKopi" class="w-full h-14 rounded-xs object-cover border border-border" data-stitch-original-src="1980dda04b68ac89===../../images/warung_kopi_set.jpg">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">@WarungKopi</span>
+              </div>
+            </div>
+
+            <!-- Zone 2: Center Prompt Editor -->
+            <div class="bg-canvas p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Scene 01 — Midnight Stall</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-primary px-xs rounded-xs">9:16 · 8s · 2x</span>
+              </div>
+              <div class="bg-elevated border border-focus rounded-sm p-sm font-mono text-mono-sm text-text-primary leading-relaxed">
+                <span class="px-xs bg-primary-container border border-primary rounded-xs text-on-primary-container">@Jaka</span> sits inside <span class="px-xs bg-primary-container border border-primary rounded-xs text-on-primary-container">@WarungKopi</span> at midnight, rain tapping on the tin roof, steam rising from black coffee.
+              </div>
+              <div class="bg-panel border border-border rounded-sm p-sm flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Native Audio: &#34;Hujan lagi malam ini.&#34;</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">ON</span>
+              </div>
+            </div>
+
+            <!-- Zone 3: Right Render Queue (Done, Rendering, Empty State) -->
+            <div class="bg-panel border-l border-border p-sm flex flex-col gap-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">RENDER QUEUE</span>
+              <div class="bg-elevated border border-border rounded-sm p-xs flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">Clip #01</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">Done</span>
+              </div>
+              <div class="bg-elevated border border-border rounded-sm p-xs flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">Clip #02</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning">Rendering</span>
+                </div>
+                <div class="w-full h-1 bg-canvas rounded-xs overflow-hidden">
+                  <div class="w-[64%] h-full bg-warning"></div>
+                </div>
+              </div>
+              <!-- Empty State Example -->
+              <div class="bg-canvas border border-border rounded-sm p-xs flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Clip #03</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Empty</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Menunggu antrean...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zone 4: Bottom Mini Timeline -->
+          <div class="h-[64px] bg-panel border-t border-border px-md py-xs flex items-center gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary w-16">V1 + A1</span>
+            <div class="flex-1 h-9 bg-canvas border border-border rounded-xs p-xs flex items-center gap-xs">
+              <div class="w-40 h-full bg-elevated border border-focus rounded-xs px-xs flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">Clip #01 [0–8s]</span>
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              </div>
+              <div class="w-40 h-full bg-elevated border border-border rounded-xs px-xs flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Clip #02 [8–16s]</span>
+                <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">00:16.00</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. TRUST STRIP -->
+    <section class="bg-panel border-b border-border px-xl py-md">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-md font-mono text-mono-sm text-text-secondary">
+        <span>Proyek &amp; media di disk lokal</span>
+        <span>·</span>
+        <span>BYOK — bawa kunci sendiri</span>
+        <span>·</span>
+        <span>Export h264_videotoolbox</span>
+        <span>·</span>
+        <span>Mock mode $0</span>
+      </div>
+    </section>
+
+    <!-- 4. PROBLEM SECTION — "Lima tab, satu cerita" -->
+    <section class="bg-canvas border-b border-border py-xl px-xl">
+      <div class="max-w-[1440px] mx-auto py-lg flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs max-w-2xl">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary uppercase">Masalah</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Lima tab, satu cerita</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+            Riset, aset, render, dan rakit biasanya tersebar di lima tool. GAUNG menyatukannya tanpa memindahkan file secara manual.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-xl items-stretch">
+          <!-- Left: Sekarang (5 separate windows) -->
+          <div class="bg-panel border border-border rounded-sm p-lg flex flex-col gap-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary uppercase">sekarang</span>
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center gap-md">
+                <span class="w-24 px-sm py-xs bg-elevated border border-border rounded-xs font-mono text-mono-sm text-text-primary text-center">Chat</span>
+                <div class="flex-1 h-0 border-t border-border"></div>
+                <span class="px-sm py-xs bg-canvas border border-border rounded-xs font-mono text-mono-sm text-text-secondary">Tab 01 · Naskah.txt</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="w-24 px-sm py-xs bg-elevated border border-border rounded-xs font-mono text-mono-sm text-text-primary text-center">Image</span>
+                <div class="flex-1 h-0 border-t border-border"></div>
+                <span class="px-sm py-xs bg-canvas border border-border rounded-xs font-mono text-mono-sm text-text-secondary">Tab 02 · Download/img.png</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="w-24 px-sm py-xs bg-elevated border border-border rounded-xs font-mono text-mono-sm text-text-primary text-center">Video</span>
+                <div class="flex-1 h-0 border-t border-border"></div>
+                <span class="px-sm py-xs bg-canvas border border-border rounded-xs font-mono text-mono-sm text-text-secondary">Tab 03 · Upload ulang frame</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="w-24 px-sm py-xs bg-elevated border border-border rounded-xs font-mono text-mono-sm text-text-primary text-center">Voice</span>
+                <div class="flex-1 h-0 border-t border-border"></div>
+                <span class="px-sm py-xs bg-canvas border border-border rounded-xs font-mono text-mono-sm text-text-secondary">Tab 04 · Audio terpisah</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="w-24 px-sm py-xs bg-elevated border border-border rounded-xs font-mono text-mono-sm text-text-primary text-center">Editor</span>
+                <div class="flex-1 h-0 border-t border-border"></div>
+                <span class="px-sm py-xs bg-canvas border border-border rounded-xs font-mono text-mono-sm text-text-secondary">Tab 05 · Rakit manual</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Dengan GAUNG (1 unified window) -->
+          <div class="bg-panel border border-focus rounded-sm p-lg flex flex-col gap-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-primary px-xs rounded-xs self-start">dengan GAUNG</span>
+            <div class="flex-1 bg-canvas border border-border rounded-sm p-md flex flex-col justify-between gap-md">
+              <div class="grid grid-cols-3 gap-sm">
+                <div class="bg-elevated border border-border rounded-xs p-sm flex flex-col gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">Chat + Vault</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">@Jaka · @WarungKopi</span>
+                </div>
+                <div class="bg-elevated border border-focus rounded-xs p-sm flex flex-col gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">Composer</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Prompt + Native Audio</span>
+                </div>
+                <div class="bg-elevated border border-border rounded-xs p-sm flex flex-col gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">Render Queue</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Chained 8s/15s</span>
+                </div>
+              </div>
+              <div class="bg-panel border border-border rounded-xs p-sm flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">Timeline V1 + A1 BGM Ducking</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">h264_videotoolbox</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS (4 steps horizontal, numbered mono 01–04) -->
+    <section id="alur" class="bg-panel border-b border-border py-xl px-xl">
+      <div class="max-w-[1440px] mx-auto py-lg flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary uppercase">Alur Kerja</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Empat langkah dari naskah ke export</h2>
+        </div>
+
+        <div class="grid grid-cols-4 gap-md">
+          <article class="bg-canvas border border-border rounded-sm p-md flex flex-col gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-primary px-xs rounded-xs self-start">01</span>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Tulis &amp; bentuk aset</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+              Chat cerita, ekstrak karakter dan lokasi jadi aset bervisual konsisten.
+            </p>
+          </article>
+
+          <article class="bg-canvas border border-border rounded-sm p-md flex flex-col gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-primary px-xs rounded-xs self-start">02</span>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Sambungkan dengan @mention</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-balance">
+              Tulis @Jaka di @WarungKopi; GAUNG mengganti handle jadi prompt detail + gambar acuan.
+            </p>
+          </article>
+
+          <article class="bg-canvas border border-border rounded-sm p-md flex flex-col gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-primary px-xs rounded-xs self-start">03</span>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Render berantai</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+              Antrean klip 8/15 detik; last frame klip pertama jadi frame awal klip berikutnya.
+            </p>
+          </article>
+
+          <article class="bg-canvas border border-border rounded-sm p-md flex flex-col gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-primary px-xs rounded-xs self-start">04</span>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Rakit &amp; export</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+              Trim, BGM dengan ducking, export 1080×1920 lewat VideoToolbox.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FEATURE GRID (8 cards, 4x2) -->
+    <section id="fitur" class="bg-canvas border-b border-border py-xl px-xl">
+      <div class="max-w-[1440px] mx-auto py-lg flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary uppercase">Kemampuan Inti</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Dibangun untuk produksi harian</h2>
+        </div>
+
+        <div class="grid grid-cols-4 gap-md">
+          <article class="bg-panel border border-border rounded-sm p-md flex flex-col gap-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Local-first</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">project.json, aset, klip, dan export tinggal di ~/Movies/GaungStudio/.</p>
+          </article>
+          <article class="bg-panel border border-border rounded-sm p-md flex flex-col gap-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">BYOK multi-model</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">LLM, image, dan video bisa ditukar per tugas; katalog model bisa diedit.</p>
+          </article>
+          <article class="bg-panel border border-border rounded-sm p-md flex flex-col gap-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Konsisten lewat @mention</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Handle jadi prompt + referensi gambar, bukan tempel manual.</p>
+          </article>
+          <article class="bg-panel border border-border rounded-sm p-md flex flex-col gap-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Klip berantai</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Kontinuitas visual dari last_frame.png, bukan tebak-tebakan.</p>
+          </article>
+          <article class="bg-panel border border-border rounded-sm p-md flex flex-col gap-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Antrean transparan</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Status per klip: queued, rendering, extracting frame, mixing, done/failed.</p>
+          </article>
+          <article class="bg-panel border border-border rounded-sm p-md flex flex-col gap-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Audio 3 lapis</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Audio native klip, voiceover, dan BGM dengan auto-ducking.</p>
+          </article>
+          <article class="bg-panel border border-border rounded-sm p-md flex flex-col gap-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Export hardware</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">H.264 VideoToolbox, 1080×1920 30/60 fps, siap unggah.</p>
+          </article>
+          <article class="bg-panel border border-border rounded-sm p-md flex flex-col gap-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Mock mode $0</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Seluruh alur bisa diuji tanpa satu pun kredit API.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SCREEN SHOWCASE (Alternating rows) -->
+    <section class="bg-panel border-b border-border py-xl px-xl">
+      <div class="max-w-[1440px] mx-auto py-lg flex flex-col gap-xl">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary uppercase">Antarmuka Asli</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Lima tampilan utama GAUNG</h2>
+        </div>
+
+        <!-- SCREEN 01 -->
+        <div class="grid grid-cols-[1fr_420px] gap-xl items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcknCAXQ9khFZ4sv9LWGJ6m-y_YfjWjaQsIsN4tEyk4US9IZmxfA3BT5a_mu_ztLWgk1wxRrUVKo5K7Z24zo36F_-FE2sPKSwyv2k44sTbZXHGyRF7JrWUH_83xe6b_t0356KlHyGUDFmSh7VMli9BwZEaaNtMTNJ-GQ5ffeA2TGrMaKqFLS_mHjjZemt50cdaTzEtExSwL87LbO8xJxIwXAljufZal7a6SKXRDstscqKeLBiJNKijuIuPXHZSTTSzTvM" alt="GAUNG Studio Workstation" class="w-full rounded-sm border border-border" data-stitch-original-src="89e662e7bc790e3a===../../images/showcase_studio-1280x1024.png">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">SCREEN 01</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Studio Workstation</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Empat zona, satu proyek.</p>
+          </div>
+        </div>
+
+        <!-- SCREEN 02 -->
+        <div class="grid grid-cols-[420px_1fr] gap-xl items-center">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">SCREEN 02</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Brainstorm Chat</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Dari ide ke aset lewat satu percakapan.</p>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgce7fGXJUwpOPDrhyo8SWOgu8nUAPxQCWmDI8FqAsXxK6WHaZAL-3xWtVcZ6LtoXB4ER_28NNENfmOjmrWOnuSLA0qyPM1JTVy1NmzoZgd292e5eYYoBcKprw4Ni2sO3cT7d-FkAKTRWM_onRDaoIRvQHBM6Pn72TNKWnDmJe_rmpHxTNlfZE9hRE9KxgkNFXtDM0yNfTmvaQ5FCuFqz6HWJWJU7FxP90z2pesdxRGnqGlQp9q6aWbLxJ1AHomugX" alt="GAUNG Brainstorm Chat" class="w-full rounded-sm border border-border" data-stitch-original-src="fbb99671ae75c8b8===../../images/showcase_chat-1280x1024.png">
+        </div>
+
+        <!-- SCREEN 03 -->
+        <div class="grid grid-cols-[1fr_420px] gap-xl items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlW3gWnF1x5-IKbaUTXL5WjLwPLU2wFat_OgSH-Ii_soe8fMdzLGbdp1epzt1Q0JcVaAH4BaaofMP_JQ8UWS40fDohdCANXNyaLpOXGWW09buA_23wplKOwmr0RICfMpmiHZfOUSyR6fnWeyN1l5QT9SJ8WDa_PPtfaSh3p0t-7KmOqsCbbGBjo3wSp_p5ADVkzqN7Lrr9a28v2dDkDVsvGfgdbk-vJeB_zDkjvo4erc_sRgCxzSAhl1f5O6h2jxgM-w" alt="GAUNG Asset Vault" class="w-full rounded-sm border border-border" data-stitch-original-src="6f359fa0189dbe88===../../images/showcase_vault-1280x1024.png">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">SCREEN 03</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Asset Vault</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Karakter &amp; lokasi dengan @handle dan gambar acuan.</p>
+          </div>
+        </div>
+
+        <!-- SCREEN 04 -->
+        <div class="grid grid-cols-[420px_1fr] gap-xl items-center">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">SCREEN 04</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Settings (BYOK)</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Kunci dan katalog model, tersimpan lokal.</p>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQ8N1B_0Ow7xnrpSoxG5YSpmxD3lduiQWK5WpCZUaRBniA5hmATL61CzLXAuJsqKM0EPb3O1t5WKFU2MLmhQSWU1MeP4QEcxCIm6xc5qkj06BddbHS9IsPMhzIijmCd9kjrH-lG1AukOekHu7JElc5uaqLieR436E22R1AQqxsB11k-N9W50ncufBxOyXbBWLMyjE04DMPV-8YRzODA7IGgjV_KwC6NVJVofi2cgUgQ_Cx2nuGLVIemKzSYzvmj74oEDhkVA" alt="GAUNG Settings BYOK" class="w-full rounded-sm border border-border" data-stitch-original-src="dac9ca56ec67cd12===../../images/showcase_settings-1280x1024.png">
+        </div>
+
+        <!-- SCREEN 05 -->
+        <div class="grid grid-cols-[1fr_420px] gap-xl items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjP8LfK-riT2RchVyVDuZQ1DbViQF9sSuaSccLA1ENF4Gbs8ia3EEleaiVvXX3u8sk6lcC4UL3sfqprhAQpGg4fWkC_GR73z6Z86h7w3i9qKGxHeVkWKVlbwoG06EgrqsbRLzVmsged3K070WkxOzMf9jN8wMhC_BxgscVqG_IpkNS6UKHlquATOdJfwmdLIRl9Ew2j388i1Dz1oF-NQo8QnhFek6L-cWjqISmaono9s5UhI1tDti12aE_i8M-H4Js9NU" alt="GAUNG Export and Render" class="w-full rounded-sm border border-border" data-stitch-original-src="54f84d34b7b55694===../../images/showcase_export-1280x1024.png">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">SCREEN 05</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Export &amp; Render</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Antrean, trim, BGM, hasil akhir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MODEL STRIP -->
+    <section id="model" class="bg-canvas border-b border-border py-xl px-xl">
+      <div class="max-w-[1440px] mx-auto py-md flex flex-col items-center gap-md text-center">
+        <div class="flex flex-wrap items-center justify-center gap-sm">
+          <span class="inline-flex items-center gap-xs px-md py-xs bg-panel border border-success/40 rounded-sm font-mono text-mono-sm text-text-primary">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            Mock (aktif)
+          </span>
+          <span class="px-md py-xs bg-panel border border-border rounded-sm font-mono text-mono-sm text-text-secondary">OpenCode</span>
+          <span class="px-md py-xs bg-panel border border-border rounded-sm font-mono text-mono-sm text-text-secondary">Google Gemini</span>
+          <span class="px-md py-xs bg-panel border border-border rounded-sm font-mono text-mono-sm text-text-secondary">Veo</span>
+          <span class="px-md py-xs bg-panel border border-border rounded-sm font-mono text-mono-sm text-text-secondary">MiniMax</span>
+          <span class="px-md py-xs bg-panel border border-border rounded-sm font-mono text-mono-sm text-text-secondary">Grok Imagine Video</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+          Mock jalan hari ini. Provider lain menyusul di belakang antarmuka yang sama.
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. PRIVACY SECTION -->
+    <section id="privasi" class="bg-panel border-b border-border py-xl px-xl">
+      <div class="max-w-[1440px] mx-auto py-lg grid grid-cols-2 gap-xl items-center">
+        <div class="flex flex-col gap-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary uppercase">Privasi &amp; Kepemilikan</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Kunci API dan proyekmu tidak kami simpan.</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary max-w-prose">
+            GAUNG tidak punya server. Semua file ada di Mac kamu; kunci provider disimpan lokal dan hanya dikirim ke endpoint yang kamu pilih.
+          </p>
+        </div>
+
+        <div class="bg-canvas border border-border rounded-sm p-lg font-mono text-mono-md text-text-primary">
+          <pre class="whitespace-pre leading-relaxed">~/Movies/GaungStudio/{project}/
+├── project.json
+├── assets/
+│   ├── jaka_portrait.jpg
+│   └── warung_kopi_set.jpg
+├── clips/
+│   ├── clip_01.mp4
+│   └── last_frame.png
+└── exports/
+    └── noir_jakarta_9x16.mp4</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. STATUS / EARLY ACCESS BAND -->
+    <section id="akses-awal" class="bg-canvas border-b border-border py-xl px-xl">
+      <div class="max-w-[1440px] mx-auto bg-panel border border-border rounded-sm p-lg flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-xl">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">v0.1 · Slice 1 selesai</span>
+          <div class="flex items-center gap-lg font-mono text-mono-sm text-text-secondary">
+            <span class="inline-flex items-center gap-xs text-success"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span> mock pipeline</span>
+            <span class="inline-flex items-center gap-xs text-success"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span> chained clips</span>
+            <span class="inline-flex items-center gap-xs text-success"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span> timeline + export</span>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-xs px-md py-xs bg-primary text-on-primary border border-primary rounded-sm hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Minta Akses Awal</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 11. FAQ (Accordion, 5 items) -->
+    <section id="faq" class="bg-panel border-b border-border py-xl px-xl">
+      <div class="max-w-[820px] mx-auto py-lg flex flex-col gap-md">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary mb-sm">Pertanyaan umum</h2>
+
+        <div class="flex flex-col gap-xs">
+          <details open class="bg-canvas border border-border rounded-sm p-md group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-sm text-text-primary">
+              <span>Apakah butuh GPU?</span>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="mt-sm font-body text-body-sm text-text-secondary">Tidak. Render berat di API/cloud; Mac hanya menjalankan UI + FFmpeg.</p>
+          </details>
+
+          <details class="bg-canvas border border-border rounded-sm p-md group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-sm text-text-primary">
+              <span>Apakah video saya diunggah?</span>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="mt-sm font-body text-body-sm text-text-secondary">Tidak. Hanya prompt/gambar yang kamu kirim ke provider yang kamu pilih.</p>
+          </details>
+
+          <details class="bg-canvas border border-border rounded-sm p-md group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-sm text-text-primary">
+              <span>Bisa tanpa API key?</span>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="mt-sm font-body text-body-sm text-text-secondary">Bisa. Mock mode menghasilkan klip uji dengan biaya $0.</p>
+          </details>
+
+          <details class="bg-canvas border border-border rounded-sm p-md group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-sm text-text-primary">
+              <span>Model apa yang didukung?</span>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="mt-sm font-body text-body-sm text-text-secondary">Mock sekarang; OpenCode/Gemini/Veo/MiniMax menyusul.</p>
+          </details>
+
+          <details class="bg-canvas border border-border rounded-sm p-md group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-sm text-text-primary">
+              <span>Untuk Windows?</span>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="mt-sm font-body text-body-sm text-text-secondary">Belum. macOS Apple Silicon dulu.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FOOTER CTA -->
+    <footer class="bg-canvas py-xl px-xl">
+      <div class="max-w-[1440px] mx-auto flex flex-col gap-xl">
+        <div class="py-lg border-b border-border flex items-center justify-between gap-lg">
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg text-text-primary">Mulai dari satu ide.</h2>
+          <div class="flex items-center gap-sm">
+            <a href="#akses-awal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-xs px-md py-xs bg-primary text-on-primary border border-primary rounded-sm hover:opacity-90">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Unduh untuk macOS</span>
+            </a>
+            <a href="#akses-awal" class="inline-flex items-center gap-xs px-md py-sm bg-elevated border border-border rounded-sm text-text-primary hover:bg-hover">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Gabung WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-lg text-body-sm">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary">GAUNG</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Local-first AI video workstation</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary uppercase">Produk</span>
+            <a href="#fitur" class="text-text-secondary hover:text-text-primary">Fitur</a>
+            <a href="#alur" class="text-text-secondary hover:text-text-primary">Alur</a>
+            <a href="#model" class="text-text-secondary hover:text-text-primary">Model</a>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary uppercase">Sumber</span>
+            <a href="#privasi" class="text-text-secondary hover:text-text-primary">Privasi</a>
+            <a href="#faq" class="text-text-secondary hover:text-text-primary">FAQ</a>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary uppercase">Legal</span>
+            <a href="#privasi" class="text-text-secondary hover:text-text-primary">Ketentuan</a>
+            <a href="#privasi" class="text-text-secondary hover:text-text-primary">Kebijakan Lokal</a>
+          </div>
+        </div>
+
+        <div class="pt-md border-t border-border flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Dibuat dengan MiniMax H3 · label AI wajib saat posting</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">© 2026 GAUNG Studio</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "GAUNG — AI Video Studio",
+  "description": "Dari ide ke film, dalam satu jendela. Workstation video AI local-first untuk macOS dengan naskah, aset karakter @mention, render berantai, dan timeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
